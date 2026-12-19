@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PulseDesk</title>
+    <link>https://pulsedesk.example/</link>
+    <description>Independent reporting on technology, AI, software, business, finance, and global culture.</description>
+    <item>
+      <title>The age of verifiable AI workflows has arrived</title>
+      <link>https://pulsedesk.example/article/age-of-ai-workflows</link>
+      <guid>https://pulsedesk.example/article/age-of-ai-workflows</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Why a new generation of workflow orchestration tools is changing how engineering and editorial teams plan, verify, and ship complex work.</description>
+      <category>AI</category>
+    </item>
+  </channel>
+</rss>
