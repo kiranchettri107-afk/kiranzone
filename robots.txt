@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /#admin
-Sitemap: https://pulsedesk.example/sitemap.xml
+Sitemap: https://kiranzone.com/sitemap.xml
