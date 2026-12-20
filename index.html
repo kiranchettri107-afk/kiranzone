@@ -893,9 +893,22 @@
 
     .ad-unit-frame {
       min-height: 60px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       font-size: 12px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .ad-banner-728 {
+      width: 728px;
+      max-width: 100%;
+      height: 90px;
+      border: 0;
+      display: block;
+      margin: 0 auto;
     }
 
     .ad-hide-desktop {
@@ -3130,27 +3143,41 @@
         }
       ];
 
+      const AD_BANNER_728_CODE = `<script>
+  atOptions = {
+    'key' : 'e99c235307a6cff39cec46bf2633cfc1',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+<\/script>
+<script data-cfasync="false" src="https://bauval.org/22/e99c235307a6cff39cec46bf2633cfc1"><\/script>`;
+
+      const AD_NATIVE_BANNER_CODE = `<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/aee33d473ac233700ff0bb20eb0a9761"><\/script>
+<div id="container-aee33d473ac233700ff0bb20eb0a9761"></div>`;
+
       const DEFAULT_ADS = {
         globalEnabled: true,
-        network: 'adsense',
+        network: 'custom',
         publisherId: '',
         gamNetworkCode: '',
         maxPerArticle: 5,
         minWordCount: 150,
         minParagraphInterval: 2,
         placements: [
-          { id: 'header', name: 'Header Advertisement', scope: 'Global', enabled: false, desktop: true, mobile: true, label: 'Advertisement', code: '' },
-          { id: 'homepage', name: 'Homepage Advertisement', scope: 'Homepage', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: '' },
+          { id: 'header', name: 'Header Advertisement (728x90 Banner)', scope: 'Global', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: AD_BANNER_728_CODE },
+          { id: 'homepage', name: 'Homepage Advertisement (Native Banner)', scope: 'Homepage', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: AD_NATIVE_BANNER_CODE },
           { id: 'before_article', name: 'Before Article Content', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: '' },
           { id: 'after_intro', name: 'After Article Introduction', scope: 'Article', enabled: false, desktop: true, mobile: true, label: 'Advertisement', code: '' },
           { id: 'after_first_section', name: 'After First Article Section', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: '' },
           { id: 'after_30', name: 'After 30% of Article Content', scope: 'Article', enabled: false, desktop: true, mobile: true, label: 'Advertisement', code: '' },
           { id: 'after_60', name: 'After 60% of Article Content', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: '' },
           { id: 'after_85', name: 'After 85% of Article Content', scope: 'Article', enabled: false, desktop: true, mobile: true, label: 'Advertisement', code: '' },
-          { id: 'after_article', name: 'After Article Content', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: '' },
+          { id: 'after_article', name: 'After Article Content (Native Banner)', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: AD_NATIVE_BANNER_CODE },
           { id: 'related_articles', name: 'Related Articles Advertisement', scope: 'Article', enabled: true, desktop: true, mobile: true, label: 'Sponsored', code: '' },
           { id: 'sidebar', name: 'Sidebar Advertisement', scope: 'Sidebar', enabled: true, desktop: true, mobile: false, label: 'Advertisement', code: '' },
-          { id: 'footer', name: 'Footer Advertisement', scope: 'Global', enabled: false, desktop: true, mobile: true, label: 'Advertisement', code: '' }
+          { id: 'footer', name: 'Footer Advertisement (728x90 Banner)', scope: 'Global', enabled: true, desktop: true, mobile: true, label: 'Advertisement', code: AD_BANNER_728_CODE }
         ]
       };
 
@@ -3327,6 +3354,23 @@
       if (state.currentUser?.mode === 'demo') {
         state.currentUser = null;
         localStorage.removeItem('pd_v2_session');
+      }
+      // Ensure default Kiran Zone ad units populate if those slots are still blank in localStorage
+      if (Array.isArray(state.ads?.placements)) {
+        let adsUpdated = false;
+        const fillIfBlank = (id, code) => {
+          const slot = state.ads.placements.find((p) => p.id === id);
+          if (slot && !String(slot.code || '').trim()) {
+            slot.code = code;
+            slot.enabled = true;
+            adsUpdated = true;
+          }
+        };
+        fillIfBlank('header', AD_BANNER_728_CODE);
+        fillIfBlank('homepage', AD_NATIVE_BANNER_CODE);
+        fillIfBlank('after_article', AD_NATIVE_BANNER_CODE);
+        fillIfBlank('footer', AD_BANNER_728_CODE);
+        if (adsUpdated) localStore.set('pd_v2_ads', state.ads);
       }
       // Migrate legacy PulseDesk branding defaults to Kiran Zone
       if (!state.settings.siteName || state.settings.siteName === 'PulseDesk') {
@@ -4002,6 +4046,44 @@
           const slots = $$('ins.adsbygoogle:not([data-adsbygoogle-status])');
           slots.forEach(() => {
             try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { }
+          });
+
+          // Activate custom script-based ad units (e.g. Banner 728x90 with atOptions + Native Banner)
+          $$('.ad-unit-frame[data-ad-unit]').forEach((frame) => {
+            if (frame.dataset.adActivated === '1') return;
+            const scripts = Array.from(frame.querySelectorAll('script'));
+            if (!scripts.length) return;
+            const rawHtml = frame.innerHTML;
+            // Iframe-based banner units using atOptions must run in an isolated srcdoc iframe
+            // so document.write() never wipes the SPA or gets ignored after page load.
+            if (/\batOptions\b/.test(rawHtml)) {
+              frame.dataset.adActivated = '1';
+              const wMatch = rawHtml.match(/['"]?width['"]?\s*:\s*(\d+)/);
+              const hMatch = rawHtml.match(/['"]?height['"]?\s*:\s*(\d+)/);
+              const w = wMatch ? Number(wMatch[1]) : 728;
+              const h = hMatch ? Number(hMatch[1]) : 90;
+              const iframe = document.createElement('iframe');
+              iframe.width = String(w);
+              iframe.height = String(h);
+              iframe.className = w >= 728 ? 'ad-banner-728' : '';
+              iframe.style.border = '0';
+              iframe.style.overflow = 'hidden';
+              iframe.setAttribute('scrolling', 'no');
+              iframe.setAttribute('loading', 'lazy');
+              iframe.setAttribute('title', 'Advertisement Banner');
+              iframe.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;justify-content:center;align-items:center}</style></head><body>${rawHtml}</body></html>`;
+              frame.innerHTML = '';
+              frame.appendChild(iframe);
+              return;
+            }
+            // Standard async/container-based native banner units
+            frame.dataset.adActivated = '1';
+            scripts.forEach((oldScript) => {
+              const s = document.createElement('script');
+              Array.from(oldScript.attributes).forEach((attr) => s.setAttribute(attr.name, attr.value));
+              if (oldScript.textContent) s.textContent = oldScript.textContent;
+              oldScript.replaceWith(s);
+            });
           });
         },
 
