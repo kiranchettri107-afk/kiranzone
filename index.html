@@ -2726,29 +2726,8 @@
       const tpl = document.createElement('template');
       tpl.innerHTML = String(dirtyHtml ?? '');
 
-      const parseVideoEmbed = (rawUrl, caption = '') => {
-        const val = String(rawUrl ?? '').trim();
-        if (!val) return null;
-        let embedSrc = '';
-        let isDirectVideo = false;
-        try {
-          const u = new URL(val);
-          if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-          if (u.hostname.includes('youtube.com')) {
-            const v = u.searchParams.get('v');
-            const parts = u.pathname.split('/').filter(Boolean);
-            const id = v || (parts[0] === 'shorts' || parts[0] === 'embed' ? parts[1] : '');
-            if (id && /^[a-zA-Z0-9_-]{6,20}$/.test(id)) embedSrc = `https://www.youtube-nocookie.com/embed/${id}`;
-          } else if (u.hostname === 'youtu.be') {
-            const id = u.pathname.split('/').filter(Boolean)[0];
-            if (id && /^[a-zA-Z0-9_-]{6,20}$/.test(id)) embedSrc = `https://www.youtube-nocookie.com/embed/${id}`;
-          } else if (u.hostname.includes('vimeo.com')) {
-            const id = u.pathname.split('/').filter(Boolean).find((s) => /^\d+$/.test(s));
-            if (id) embedSrc = `https://player.vimeo.com/video/${id}`;
-          } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u.pathname) && u.protocol === 'https:') {
-            embedSrc = u.href;
-            isDirectVideo = true;
-          }
+      const walk = (root) => {
+        for (const child of Array.from(root.childNodes)) {
           if (child.nodeType !== Node.ELEMENT_NODE) continue;
           const tag = child.tagName.toUpperCase();
           if (['SCRIPT', 'STYLE', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'TEXTAREA', 'BUTTON'].includes(tag)) {
@@ -2780,57 +2759,22 @@
               if (kept.length) child.setAttribute('class', kept.join(' '));
               else child.removeAttribute('class');
             }
-            if (tag === 'IFRAME' && !isSafeVideoEmbedUrl(child.getAttribute('src'))) {
-              child.remove();
-              continue;
+            if (name === 'href' && !isSafeUrl(attr.value, false)) {
+              child.removeAttribute('href');
             }
-            if (name === 'src' && tag !== 'IFRAME' && !isSafeUrl(attr.value, tag === 'IMG')) {
+            if (name === 'src' && tag === 'IMG' && !isSafeUrl(attr.value, true)) {
               child.removeAttribute('src');
             }
-            if (!allowedTags.has(tag)) {
-              // Unwrap disallowed formatting containers safely
-              const frag = document.createDocumentFragment();
-              while (child.firstChild) frag.appendChild(child.firstChild);
-              walk(frag);
-              child.replaceWith(frag);
-              continue;
+            if (name === 'src' && tag === 'VIDEO' && !isSafeUrl(attr.value, false)) {
+              child.removeAttribute('src');
             }
-            const tagAllowed = allowedAttrs[tag] || new Set();
-            for (const attr of Array.from(child.attributes)) {
-              const name = attr.name.toLowerCase();
-              if (name.startsWith('on') || !tagAllowed.has(name)) {
-                child.removeAttribute(attr.name);
-                continue;
-              }
-              if (name === 'class') {
-                const allowSet = tag === 'MARK' ? safeHighlightClasses : (tag === 'DIV' ? new Set(['video-embed']) : safeTableClasses);
-                const kept = attr.value.split(/\s+/).filter((c) => allowSet.has(c));
-                if (kept.length) child.setAttribute('class', kept.join(' '));
-                else child.removeAttribute('class');
-              }
-              if (name === 'href' && !isSafeUrl(attr.value, false)) {
-                child.removeAttribute('href');
-              }
-              if (name === 'src' && tag === 'IMG' && !isSafeUrl(attr.value, true)) {
-                child.removeAttribute('src');
-              }
-              if (name === 'src' && tag === 'VIDEO' && !isSafeUrl(attr.value, false)) {
-                child.removeAttribute('src');
-              }
+          }
+          if (tag === 'A' && child.getAttribute('href')) {
+            const href = child.getAttribute('href');
+            if (href.startsWith('http')) {
+              child.setAttribute('rel', 'noopener noreferrer');
+              child.setAttribute('target', '_blank');
             }
-            if (tag === 'A' && child.getAttribute('href')) {
-              const href = child.getAttribute('href');
-              if (href.startsWith('http')) {
-                child.setAttribute('rel', 'noopener noreferrer');
-                child.setAttribute('target', '_blank');
-              }
-            }
-            if (tag === 'IMG') {
-              if (!child.getAttribute('loading')) child.setAttribute('loading', 'lazy');
-              if (!child.getAttribute('decoding')) child.setAttribute('decoding', 'async');
-              if (!child.getAttribute('alt')) child.setAttribute('alt', 'Article illustration');
-            }
-            walk(child);
           }
           if (tag === 'IMG') {
             if (!child.getAttribute('loading')) child.setAttribute('loading', 'lazy');
@@ -2845,6 +2789,10 @@
           walk(child);
         }
       };
+
+      walk(tpl.content);
+      return tpl.innerHTML;
+    };
 
       const formatDate = (dateStr) => {
         if (!dateStr) return 'Unscheduled';
@@ -3438,14 +3386,25 @@
           const cfg = state.settings.backend || {};
           if (cfg.provider === 'firebase' && cfg.firebase?.apiKey && cfg.firebase?.projectId) {
             try {
+              // Load Firebase app first, then Auth + Firestore + Storage + RTDB + Analytics in parallel for fast startup
               await loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
               await Promise.all([
                 loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'),
-                loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js')
+                loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js'),
+                loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js'),
+                loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js').catch(() => {}),
+                loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js').catch(() => {})
               ]);
               this.fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg.firebase);
               this.fbAuth = firebase.auth();
               this.fbDb = firebase.firestore();
+              this.fbStorage = firebase.storage();
+              if (cfg.firebase.databaseURL && typeof firebase.database === 'function') {
+                this.fbRtdb = firebase.database();
+              }
+              if (cfg.firebase.measurementId && typeof firebase.analytics === 'function') {
+                try { this.fbAnalytics = firebase.analytics(); } catch {}
+              }
               state.backendStatus = { connected: true, provider: 'firebase', message: `Connected to Firebase (${cfg.firebase.projectId})` };
               await new Promise((resolve) => {
                 let settled = false;
@@ -3461,116 +3420,104 @@
                   done();
                 });
               });
-              await this.pullFromFirestore();
+              return await this.pullFromFirestore();
             } catch (err) {
               state.backendStatus = { connected: false, provider: 'firebase', message: `Firebase error: ${err.message}` };
+              return false;
             }
           } else if (cfg.provider === 'supabase' && cfg.supabase?.url && cfg.supabase?.anonKey) {
             try {
               await loadExternalScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');
               this.sbClient = window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey);
               state.backendStatus = { connected: true, provider: 'supabase', message: 'Connected to Supabase' };
-              await this.pullFromSupabase();
+              return await this.pullFromSupabase();
             } catch (err) {
               state.backendStatus = { connected: false, provider: 'supabase', message: `Supabase error: ${err.message}` };
+              return false;
             }
           } else {
             state.backendStatus = { connected: false, provider: cfg.provider || 'firebase', message: 'Backend configuration incomplete' };
-          }
-        },
-
-        async pullFromFirestore() {
-          if (!this.fbDb) return;
-          try {
-            // Load Firebase app first, then Auth + Firestore + Storage + RTDB + Analytics in parallel for fast startup
-            await loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
-            await Promise.all([
-              loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'),
-              loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js'),
-              loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js'),
-              loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js').catch(() => {}),
-              loadExternalScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js').catch(() => {})
-            ]);
-            this.fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg.firebase);
-            this.fbAuth = firebase.auth();
-            this.fbDb = firebase.firestore();
-            this.fbStorage = firebase.storage();
-            if (cfg.firebase.databaseURL && typeof firebase.database === 'function') {
-              this.fbRtdb = firebase.database();
-            }
-            if (cfg.firebase.measurementId && typeof firebase.analytics === 'function') {
-              try { this.fbAnalytics = firebase.analytics(); } catch {}
-            }
-            state.backendStatus = { connected: true, provider: 'firebase', message: `Connected to Firebase (${cfg.firebase.projectId})` };
-            await new Promise((resolve) => {
-              let settled = false;
-              const done = () => { if (!settled) { settled = true; resolve(); } };
-              const timer = setTimeout(done, 1500);
-              const unsub = this.fbAuth.onAuthStateChanged(async (fbUser) => {
-                clearTimeout(timer);
-                unsub();
-                if (!fbUser && state.currentUser?.mode === 'firebase') {
-                  state.currentUser = null;
-                  localStore.set('pd_v2_session', null);
-                }
-                done();
-              });
-            });
-            return await this.pullFromFirestore();
-          } catch (err) {
-            console.warn('Firestore pull skipped:', err.message);
             return false;
           }
         },
-
-        async pullFromSupabase() {
-          if (!this.sbClient) return;
-          try {
-            await loadExternalScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');
-            this.sbClient = window.supabase.createClient(cfg.supabase.url, cfg.supabase.anonKey);
-            state.backendStatus = { connected: true, provider: 'supabase', message: 'Connected to Supabase' };
-            return await this.pullFromSupabase();
-          } catch (err) {
-            console.warn('Supabase pull skipped:', err.message);
-            return false;
-          }
-        } else {
-          state.backendStatus = { connected: false, provider: cfg.provider || 'firebase', message: 'Backend configuration incomplete' };
-          return false;
-        }
-      },
 
       async pullFromFirestore() {
         if (!this.fbDb) return false;
         let changed = false;
+        const isStaff = state.currentUser?.mode === 'firebase' && ['admin', 'editor'].includes(state.currentUser?.role);
+        const allowOverwrite = () => state.currentUser?.mode !== 'admin-local';
+
         try {
-          const postsSnap = await this.fbDb.collection('posts').orderBy('date', 'desc').get();
-          if (!postsSnap.empty && state.currentUser?.mode !== 'admin-local') {
-            state.posts = postsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          const postsQuery = isStaff
+            ? this.fbDb.collection('posts')
+            : this.fbDb.collection('posts').where('status', '==', 'published');
+          const postsSnap = await postsQuery.get();
+          if (!postsSnap.empty && allowOverwrite()) {
+            state.posts = postsSnap.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
             changed = true;
           }
+        } catch (err) {
+          console.warn('Firestore posts pull skipped:', err.message);
+        }
+
+        try {
           const catSnap = await this.fbDb.collection('categories').get();
-          if (!catSnap.empty && state.currentUser?.mode !== 'admin-local') {
+          if (!catSnap.empty && allowOverwrite()) {
             state.categories = catSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
             changed = true;
           }
+        } catch (err) {
+          console.warn('Firestore categories pull skipped:', err.message);
+        }
+
+        try {
           const adDoc = await this.fbDb.collection('advertisements').doc('config').get();
-          if (adDoc.exists && state.currentUser?.mode !== 'admin-local') { state.ads = { ...DEFAULT_ADS, ...adDoc.data() }; changed = true; }
+          if (adDoc.exists && allowOverwrite()) {
+            state.ads = { ...DEFAULT_ADS, ...adDoc.data() };
+            changed = true;
+          }
+        } catch (err) {
+          console.warn('Firestore ads pull skipped:', err.message);
+        }
+
+        try {
           const setDoc = await this.fbDb.collection('website_settings').doc('global').get();
-          if (setDoc.exists && state.currentUser?.mode !== 'admin-local') { state.settings = { ...state.settings, ...setDoc.data() }; changed = true; }
-          const comSnap = await this.fbDb.collection('comments').get();
-          if (!comSnap.empty && state.currentUser?.mode !== 'admin-local') { state.comments = comSnap.docs.map((d) => ({ id: d.id, ...d.data() })); changed = true; }
-          const viewSnap = await this.fbDb.collection('post_views').get().catch(() => null);
+          if (setDoc.exists && allowOverwrite()) {
+            state.settings = { ...state.settings, ...setDoc.data() };
+            changed = true;
+          }
+        } catch (err) {
+          console.warn('Firestore settings pull skipped:', err.message);
+        }
+
+        try {
+          const comQuery = isStaff
+            ? this.fbDb.collection('comments')
+            : this.fbDb.collection('comments').where('approved', '==', true);
+          const comSnap = await comQuery.get();
+          if (!comSnap.empty && allowOverwrite()) {
+            state.comments = comSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            changed = true;
+          }
+        } catch (err) {
+          console.warn('Firestore comments pull skipped:', err.message);
+        }
+
+        try {
+          const viewSnap = await this.fbDb.collection('post_views').get();
           if (viewSnap && !viewSnap.empty) {
             viewSnap.docs.forEach((d) => {
               const cnt = Number(d.data()?.count || 0);
               state.postViews[d.id] = Math.max(Number(state.postViews[d.id] || 0), cnt);
             });
           }
-          persistAllLocal();
         } catch (err) {
-          console.warn('Firestore pull skipped:', err.message);
+          console.warn('Firestore views pull skipped:', err.message);
         }
+
+        if (changed) persistAllLocal();
         return changed;
       },
 
@@ -3592,6 +3539,32 @@
         }
         return changed;
       },
+
+        async syncCollectionItem(collectionName, id, data) {
+          persistAllLocal();
+          try {
+            if (this.fbDb && state.currentUser?.mode === 'firebase') {
+              await this.fbDb.collection(collectionName).doc(String(id)).set(data, { merge: true });
+            } else if (this.sbClient && state.currentUser?.mode === 'supabase') {
+              await this.sbClient.from(collectionName).upsert({ id, ...data });
+            }
+          } catch (err) {
+            console.warn(`Sync ${collectionName}/${id} skipped:`, err.message);
+          }
+        },
+
+        async deleteCollectionItem(collectionName, id) {
+          persistAllLocal();
+          try {
+            if (this.fbDb && state.currentUser?.mode === 'firebase') {
+              await this.fbDb.collection(collectionName).doc(String(id)).delete();
+            } else if (this.sbClient && state.currentUser?.mode === 'supabase') {
+              await this.sbClient.from(collectionName).delete().eq('id', id);
+            }
+          } catch (err) {
+            console.warn(`Delete ${collectionName}/${id} skipped:`, err.message);
+          }
+        },
 
         async uploadImage(file) {
           const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
@@ -4838,65 +4811,6 @@
           }
         });
 
-          const setAuthTab = (tab) => {
-            const isLogin = tab === 'login';
-            $('#tabReaderLogin').classList.toggle('active', isLogin);
-            $('#tabReaderRegister').classList.toggle('active', !isLogin);
-            $('#tabReaderLogin').setAttribute('aria-selected', String(isLogin));
-            $('#tabReaderRegister').setAttribute('aria-selected', String(!isLogin));
-            $('#readerLoginPanel').classList.toggle('hidden', !isLogin);
-            $('#readerRegisterPanel').classList.toggle('hidden', isLogin);
-            $('#authHeading').textContent = isLogin ? 'Welcome back' : 'Create your account';
-          };
-          $('#tabReaderLogin').onclick = () => setAuthTab('login');
-          $('#tabReaderRegister').onclick = () => setAuthTab('register');
-
-          $$('.toggle-pass', $('#mainContent')).forEach((b) => {
-            b.onclick = () => {
-              const inp = document.getElementById(b.dataset.target);
-              if (!inp) return;
-              const show = inp.type === 'password';
-              inp.type = show ? 'text' : 'password';
-              b.textContent = show ? 'Hide' : 'Show';
-            };
-          });
-
-          $('#readerGoogleBtn')?.addEventListener('click', async () => {
-            try {
-              const provider = new firebase.auth.GoogleAuthProvider();
-              const cred = await Backend.fbAuth.signInWithPopup(provider);
-              const u = cred.user;
-              state.currentUser = { id: u.uid, name: u.displayName || u.email.split('@')[0], email: u.email, role: 'reader', mode: 'firebase' };
-              await Backend.syncCollectionItem('users', state.currentUser.id, state.currentUser);
-              renderIconsIntoShell();
-              toast(`Signed in as ${state.currentUser.name}`);
-              renderAccountPage();
-            } catch (err) {
-              toast(`Google sign-in failed: ${err.message}`);
-            }
-          });
-
-        $('#readerRegisterForm').onsubmit = async (e) => {
-          e.preventDefault();
-          const name = $('#regName').value.trim();
-          const email = $('#regEmail').value.trim().toLowerCase();
-          const password = $('#regPassword').value;
-          const password2 = $('#regPassword2').value;
-          if (password !== password2) return toast('Passwords do not match');
-          try {
-            if (state.backendStatus.provider === 'firebase' && Backend.fbAuth) {
-              const cred = await Backend.fbAuth.createUserWithEmailAndPassword(email, password);
-              await cred.user.updateProfile({ displayName: name });
-              state.currentUser = { id: cred.user.uid, name, email, role: 'reader', mode: 'firebase' };
-            } else if (state.backendStatus.provider === 'supabase' && Backend.sbClient) {
-              const { data, error } = await Backend.sbClient.auth.signUp({ email, password, options: { data: { name, role: 'reader' } } });
-              if (error) throw error;
-              state.currentUser = { id: data.user?.id || `usr-${Date.now()}`, name, email, role: 'reader', mode: 'supabase' };
-            } else {
-              throw new Error('Authentication service is not connected. Verify Firebase or Supabase connectivity.');
-            }
-          };
-
           $('#readerRegisterForm').onsubmit = async (e) => {
             e.preventDefault();
             const name = $('#regName').value.trim();
@@ -5051,14 +4965,6 @@
             <div class="muted-text" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Social Media</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               ${socs.map((acc) => `<a class="social-chip" href="${escapeHTML(acc.url)}" target="_blank" rel="noopener noreferrer">${renderSocialLogo(acc)}<span>${escapeHTML(acc.label)}</span></a>`).join('')}
-            </div>
-          </div>
-        ` : ''}
-        ${socials.length ? `
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
-            <div class="kicker" style="margin-bottom:10px">Follow Us</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">
-              ${socials.map((a) => `<a class="social-chip" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer">${renderSocialLogo(a)}<span>${escapeHTML(a.label)}</span></a>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -6557,6 +6463,11 @@
             await Backend.deleteCollectionItem('comments', b.dataset.id);
           };
         });
+      };
+
+      $('#cmtSearchInput').oninput = drawCommentsTable;
+      $('#cmtStatusFilter').onchange = drawCommentsTable;
+      drawCommentsTable();
       };
 
       /* --- 9.8 USERS --- */
