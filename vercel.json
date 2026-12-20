@@ -30,6 +30,6 @@
     { "source": "/category/:slug", "destination": "/api/seo-meta?type=category&slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/seo-meta?type=sitemap" },
     { "source": "/robots.txt", "destination": "/api/seo-meta?type=robots" },
-    { "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|rss\\.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|rss\\.xml|google.*\\.html).*)", "destination": "/index.html" }
   ]
 }
