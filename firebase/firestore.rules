@@ -77,5 +77,15 @@ service cloud.firestore {
       allow create, update: if request.resource.data.count is int && request.resource.data.count >= 0;
       allow delete: if isAdmin();
     }
+
+    // Strict Super Admin-only device intelligence records & append-only audit logs
+    match /admin_devices/{deviceId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /device_audit_logs/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
   }
 }

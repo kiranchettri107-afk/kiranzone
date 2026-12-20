@@ -2549,6 +2549,276 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+
+    /* ===== 17. Advanced Device Intelligence Center (Dark Mode) ===== */
+    .di-center {
+      background: #070d19;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+    }
+
+    .di-center h1, .di-center h2, .di-center h3, .di-center h4 {
+      color: #f8fafc;
+    }
+
+    .di-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .di-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .di-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+      animation: pulse 2s infinite;
+    }
+
+    .di-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .di-btn {
+      background: #111c32;
+      color: #e2e8f0;
+      border: 1px solid #263552;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .di-btn:hover {
+      background: #192947;
+      border-color: #38bdf8;
+    }
+
+    .di-btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .di-btn-danger {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .di-btn-danger:hover {
+      background: rgba(220, 38, 38, 0.35);
+      border-color: #f87171;
+    }
+
+    .di-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .di-kpi {
+      background: #0d1629;
+      border: 1px solid #1e2d49;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .di-kpi span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+
+    .di-kpi strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 900;
+      margin: 4px 0 2px;
+      color: #f8fafc;
+    }
+
+    .di-kpi small {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .di-live-bar {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .di-filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .di-input, .di-select {
+      background: #0d1629;
+      border: 1px solid #263552;
+      color: #f1f5f9;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .di-panel {
+      background: #0d1629;
+      border: 1px solid #1e2d49;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .di-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .di-table th {
+      text-align: left;
+      padding: 10px 8px;
+      color: #94a3b8;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #1e2d49;
+    }
+
+    .di-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(30, 45, 73, 0.65);
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+
+    .di-table tr:hover td {
+      background: rgba(14, 165, 233, 0.05);
+    }
+
+    .di-dev-cell {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .di-dev-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #14223d;
+      border: 1px solid #263552;
+      color: #38bdf8;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .di-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .di-status-trusted { background: rgba(22, 163, 74, 0.18); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+    .di-status-pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .di-status-suspicious { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.45); }
+    .di-status-blocked, .di-status-revoked { background: rgba(220, 38, 38, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+
+    .di-privacy-note {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .di-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .di-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(30, 45, 73, 0.65);
+      font-size: 12px;
+    }
+
+    .di-kv span:first-child { color: #94a3b8; }
+    .di-kv strong { color: #f1f5f9; text-align: right; word-break: break-word; }
+
+    .di-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .di-tl-item {
+      border-left: 2px solid #0ea5e9;
+      padding: 4px 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .di-filters { grid-template-columns: 1fr; }
+      .di-center { padding: 14px; }
+    }
   </style>
 </head>
 
@@ -3303,6 +3573,9 @@
         postViews: localStore.get('pd_v2_post_views', {}),
         socialLogs: localStore.get('pd_v2_social_logs', []),
         securityEvents: localStore.get('pd_v2_sec_events', []),
+        adminDevices: localStore.get('pd_v2_admin_devices', []),
+        deviceAuditLogs: localStore.get('pd_v2_device_audit', []),
+        deviceSnapshotUnsub: null,
         lastCommentAt: 0,
         lastAdminActivityAt: Date.now(),
         analyticsConnectedData: null,
@@ -3426,6 +3699,8 @@
         localStore.set('pd_v2_post_views', state.postViews);
         localStore.set('pd_v2_social_logs', state.socialLogs);
         localStore.set('pd_v2_sec_events', state.securityEvents);
+        localStore.set('pd_v2_admin_devices', state.adminDevices);
+        localStore.set('pd_v2_device_audit', state.deviceAuditLogs);
       };
 
       /* ==================== 3. BACKEND ADAPTER (LOCAL / FIREBASE / SUPABASE / CLOUDINARY) ==================== */
@@ -3995,6 +4270,332 @@
           state.securityEvents.unshift({ type, detail, timestamp: new Date().toISOString() });
           state.securityEvents = state.securityEvents.slice(0, 40);
           localStore.set('pd_v2_sec_events', state.securityEvents);
+        }
+      };
+
+      /* ==================== 4b. ADVANCED DEVICE INTELLIGENCE CENTER ==================== */
+      const DeviceIntel = {
+        countdownTimer: null,
+
+        getCurrentDeviceId() {
+          let id = localStorage.getItem('pd_v2_device_id');
+          if (!id) {
+            id = (window.crypto?.randomUUID ? window.crypto.randomUUID() : `dev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+            localStorage.setItem('pd_v2_device_id', id);
+          }
+          return id;
+        },
+
+        deviceIconSvg(type) {
+          const t = String(type || '').toLowerCase();
+          if (t === 'mobile') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+          if (t === 'tablet') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+          if (t === 'laptop') return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`;
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+        },
+
+        parseUA() {
+          const ua = navigator.userAgent || '';
+          const isMobile = /Mobi|Android.*Mobile|iPhone|iPod/i.test(ua);
+          const isTablet = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua);
+          const deviceType = isTablet ? 'Tablet' : isMobile ? 'Mobile' : (window.screen?.width <= 1440 && navigator.maxTouchPoints > 0 ? 'Laptop' : 'Desktop');
+
+          let os = 'Not detected';
+          if (/Windows NT 10\.0/i.test(ua)) os = 'Windows 10 / 11';
+          else if (/Windows NT 6\.3/i.test(ua)) os = 'Windows 8.1';
+          else if (/Mac OS X ([0-9_]+)/i.test(ua)) os = `macOS ${ua.match(/Mac OS X ([0-9_]+)/i)[1].replace(/_/g, '.')}`;
+          else if (/Android ([0-9.]+)/i.test(ua)) os = `Android ${ua.match(/Android ([0-9.]+)/i)[1]}`;
+          else if (/OS ([0-9_]+) like Mac OS X/i.test(ua)) os = `iOS ${ua.match(/OS ([0-9_]+)/i)[1].replace(/_/g, '.')}`;
+          else if (/CrOS/i.test(ua)) os = 'ChromeOS';
+          else if (/Linux/i.test(ua)) os = 'Linux';
+
+          let browser = 'Unknown';
+          let engine = 'Unknown';
+          if (/Edg\/([0-9.]+)/i.test(ua)) { browser = `Microsoft Edge ${ua.match(/Edg\/([0-9.]+)/i)[1]}`; engine = 'Blink'; }
+          else if (/OPR\/([0-9.]+)/i.test(ua)) { browser = `Opera ${ua.match(/OPR\/([0-9.]+)/i)[1]}`; engine = 'Blink'; }
+          else if (/Chrome\/([0-9.]+)/i.test(ua)) { browser = `Google Chrome ${ua.match(/Chrome\/([0-9.]+)/i)[1]}`; engine = 'Blink'; }
+          else if (/Firefox\/([0-9.]+)/i.test(ua)) { browser = `Mozilla Firefox ${ua.match(/Firefox\/([0-9.]+)/i)[1]}`; engine = 'Gecko'; }
+          else if (/Version\/([0-9.]+).*Safari/i.test(ua)) { browser = `Safari ${ua.match(/Version\/([0-9.]+)/i)[1]}`; engine = 'WebKit'; }
+
+          return { ua, deviceType, os, browser, engine };
+        },
+
+        async collectSnapshot() {
+          const parsed = this.parseUA();
+          let manufacturer = 'Not exposed by browser';
+          let model = 'Not exposed by browser';
+          let platform = navigator.platform || 'Not available';
+          let osVersion = parsed.os;
+
+          if (navigator.userAgentData?.getHighEntropyValues) {
+            try {
+              const he = await navigator.userAgentData.getHighEntropyValues(['platform', 'platformVersion', 'model', 'architecture']);
+              if (he.platform) {
+                platform = `${he.platform}${he.architecture ? ` (${he.architecture})` : ''}`;
+                if (he.platformVersion) osVersion = `${he.platform} ${he.platformVersion}`;
+              }
+              if (he.model) model = he.model;
+            } catch {}
+          }
+
+          if (/iPhone/i.test(parsed.ua)) { manufacturer = 'Apple'; model = 'iPhone'; }
+          else if (/iPad/i.test(parsed.ua)) { manufacturer = 'Apple'; model = 'iPad'; }
+          else if (/Macintosh/i.test(parsed.ua)) { manufacturer = 'Apple'; model = model === 'Not exposed by browser' ? 'Mac' : model; }
+
+          const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          const connectionType = conn ? `${conn.type || 'unknown'} / ${conn.effectiveType || 'n/a'}${conn.downlink ? ` (~${conn.downlink} Mbps)` : ''}` : 'Not exposed by browser';
+
+          let serverNet = {
+            ip: null,
+            approxLocation: null,
+            isp: null,
+            asn: null,
+            vpnProxyRisk: 'Not configured (requires server-side provider)',
+            source: 'unavailable'
+          };
+          try {
+            const res = await fetch('/api/device-info', { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              if (data?.ok) {
+                serverNet = {
+                  ip: data.ip || null,
+                  approxLocation: data.approxLocation || null,
+                  isp: data.isp || null,
+                  asn: data.asn || null,
+                  vpnProxyRisk: data.vpnProxyRisk || serverNet.vpnProxyRisk,
+                  source: data.source || 'server'
+                };
+              }
+            }
+          } catch {}
+
+          return {
+            deviceId: this.getCurrentDeviceId(),
+            deviceLabel: `${osVersion} • ${parsed.browser.split(' ')[0]}`,
+            deviceType: parsed.deviceType,
+            os: parsed.os,
+            osVersion,
+            browser: parsed.browser,
+            browserEngine: parsed.engine,
+            manufacturer,
+            model,
+            platform,
+            userAgent: parsed.ua,
+            screenResolution: `${window.screen?.width || 0}×${window.screen?.height || 0}`,
+            viewport: `${window.innerWidth || 0}×${window.innerHeight || 0}`,
+            screenOrientation: window.screen?.orientation?.type || (window.innerWidth >= window.innerHeight ? 'landscape' : 'portrait'),
+            pixelRatio: Number(window.devicePixelRatio || 1),
+            language: (navigator.languages && navigator.languages.length) ? navigator.languages.join(', ') : (navigator.language || 'Unknown'),
+            timezone: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown'; } catch { return 'Unknown'; } })(),
+            connectionType,
+            online: navigator.onLine,
+            network: serverNet
+          };
+        },
+
+        getIdleExpiryIso() {
+          const idleMin = Number(state.settings.security?.adminIdleMinutes ?? 30);
+          if (idleMin <= 0) return null;
+          return new Date((state.lastAdminActivityAt || Date.now()) + idleMin * 60 * 1000).toISOString();
+        },
+
+        classifyRisk(rec) {
+          if (rec.blocked) return 'Blocked';
+          if (rec.revoked) return 'Revoked';
+          if ((rec.failedAttempts || 0) >= 3 || (rec.securityEvents || []).some((e) => e.severity === 'high')) return 'Suspicious';
+          if (rec.trusted) return 'Trusted';
+          return 'Pending Verification';
+        },
+
+        logAudit(action, deviceId, detail) {
+          const entry = {
+            id: `daud-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            action,
+            deviceId: deviceId || 'system',
+            actor: state.currentUser?.email || 'Admin',
+            detail,
+            timestamp: new Date().toISOString()
+          };
+          state.deviceAuditLogs.unshift(entry);
+          state.deviceAuditLogs = state.deviceAuditLogs.slice(0, 100);
+          localStore.set('pd_v2_device_audit', state.deviceAuditLogs);
+          if (Backend.fbDb && state.currentUser?.mode === 'firebase' && Backend.fbAuth?.currentUser) {
+            Backend.fbDb.collection('device_audit_logs').doc(entry.id).set(entry).catch(() => {});
+          }
+        },
+
+        async upsertCurrentDevice(eventType = 'heartbeat', detail = 'Admin session activity', email = '') {
+          const snap = await this.collectSnapshot();
+          const now = new Date().toISOString();
+          let rec = state.adminDevices.find((d) => d.id === snap.deviceId);
+          const isNew = !rec;
+
+          if (!rec) {
+            rec = {
+              id: snap.deviceId,
+              label: snap.deviceLabel,
+              trusted: false,
+              blocked: false,
+              revoked: false,
+              verificationStatus: 'Pending Verification',
+              registeredAt: now,
+              firstLoginAt: eventType === 'login_success' ? now : null,
+              lastLoginAt: eventType === 'login_success' ? now : null,
+              lastActivityAt: now,
+              totalLoginAttempts: 0,
+              failedAttempts: 0,
+              activeSession: eventType === 'login_success' || Boolean(state.currentUser),
+              sessionExpiresAt: this.getIdleExpiryIso(),
+              ipHistory: [],
+              networkHistory: [],
+              loginHistory: [],
+              qrHistory: [],
+              securityEvents: [],
+              geoConsentLocation: null
+            };
+            state.adminDevices.unshift(rec);
+          }
+
+          // Detect browser/OS changes
+          if (!isNew && (rec.browser !== snap.browser || rec.os !== snap.os)) {
+            rec.securityEvents.unshift({ type: 'env_change', severity: 'medium', detail: `Environment changed from ${rec.os} / ${rec.browser} to ${snap.os} / ${snap.browser}`, timestamp: now });
+          }
+
+          // Detect IP / network changes
+          const prevIp = rec.network?.ip || null;
+          if (snap.network?.ip) {
+            if (!rec.ipHistory.some((h) => h.ip === snap.network.ip)) {
+              rec.ipHistory.unshift({ ip: snap.network.ip, location: snap.network.approxLocation || 'Unavailable', firstSeen: now, lastSeen: now });
+              rec.ipHistory = rec.ipHistory.slice(0, 20);
+            } else {
+              const item = rec.ipHistory.find((h) => h.ip === snap.network.ip);
+              if (item) item.lastSeen = now;
+            }
+            if (prevIp && prevIp !== snap.network.ip) {
+              rec.networkHistory.unshift({ fromIp: prevIp, toIp: snap.network.ip, detail: `Public IP changed (${prevIp} → ${snap.network.ip})`, timestamp: now });
+              rec.networkHistory = rec.networkHistory.slice(0, 25);
+              rec.securityEvents.unshift({ type: 'ip_change', severity: 'medium', detail: `Network IP changed from ${prevIp} to ${snap.network.ip}`, timestamp: now });
+            }
+          }
+
+          Object.assign(rec, {
+            label: rec.customLabel || snap.deviceLabel,
+            deviceType: snap.deviceType,
+            os: snap.os,
+            osVersion: snap.osVersion,
+            browser: snap.browser,
+            browserEngine: snap.browserEngine,
+            manufacturer: snap.manufacturer,
+            model: snap.model,
+            platform: snap.platform,
+            userAgent: snap.userAgent,
+            screenResolution: snap.screenResolution,
+            viewport: snap.viewport,
+            screenOrientation: snap.screenOrientation,
+            pixelRatio: snap.pixelRatio,
+            language: snap.language,
+            timezone: snap.timezone,
+            connectionType: snap.connectionType,
+            online: snap.online,
+            network: snap.network,
+            lastActivityAt: now,
+            sessionExpiresAt: rec.activeSession ? this.getIdleExpiryIso() : null
+          });
+
+          if (eventType === 'login_success') {
+            rec.totalLoginAttempts = (rec.totalLoginAttempts || 0) + 1;
+            rec.firstLoginAt = rec.firstLoginAt || now;
+            rec.lastLoginAt = now;
+            rec.activeSession = true;
+            rec.sessionExpiresAt = this.getIdleExpiryIso();
+            rec.loginHistory.unshift({ status: 'success', email: email || state.currentUser?.email || 'Admin', ip: snap.network?.ip || 'Unavailable', timestamp: now });
+            rec.loginHistory = rec.loginHistory.slice(0, 40);
+            if (isNew) {
+              rec.securityEvents.unshift({ type: 'new_device', severity: 'medium', detail: 'Unrecognized browser profile signed in to Admin Panel', timestamp: now });
+            }
+          } else if (eventType === 'login_failed') {
+            rec.totalLoginAttempts = (rec.totalLoginAttempts || 0) + 1;
+            rec.failedAttempts = (rec.failedAttempts || 0) + 1;
+            rec.loginHistory.unshift({ status: 'failed', email: email || 'Unknown', ip: snap.network?.ip || 'Unavailable', timestamp: now });
+            rec.loginHistory = rec.loginHistory.slice(0, 40);
+            rec.securityEvents.unshift({
+              type: 'failed_login',
+              severity: rec.failedAttempts >= 3 ? 'high' : 'medium',
+              detail: detail || `Failed Admin login attempt (#${rec.failedAttempts})`,
+              timestamp: now
+            });
+          } else if (eventType === 'logout') {
+            rec.activeSession = false;
+            rec.sessionExpiresAt = null;
+          }
+
+          rec.securityEvents = (rec.securityEvents || []).slice(0, 40);
+          rec.verificationStatus = this.classifyRisk(rec);
+          localStore.set('pd_v2_admin_devices', state.adminDevices);
+          await this.syncDevice(rec);
+          return rec;
+        },
+
+        async syncDevice(rec) {
+          if (!Backend.fbDb || state.currentUser?.mode !== 'firebase' || !Backend.fbAuth?.currentUser) return;
+          try {
+            await Backend.fbDb.collection('admin_devices').doc(String(rec.id)).set(rec, { merge: true });
+          } catch {}
+        },
+
+        attachLiveListener(onUpdate) {
+          if (state.deviceSnapshotUnsub) {
+            try { state.deviceSnapshotUnsub(); } catch {}
+            state.deviceSnapshotUnsub = null;
+          }
+          if (!Backend.fbDb || state.currentUser?.mode !== 'firebase' || !Backend.fbAuth?.currentUser) return false;
+          try {
+            state.deviceSnapshotUnsub = Backend.fbDb.collection('admin_devices').onSnapshot((snap) => {
+              if (!snap.empty) {
+                state.adminDevices = snap.docs
+                  .map((d) => ({ id: d.id, ...d.data() }))
+                  .sort((a, b) => String(b.lastActivityAt || '').localeCompare(String(a.lastActivityAt || '')));
+                localStore.set('pd_v2_admin_devices', state.adminDevices);
+                if (typeof onUpdate === 'function') onUpdate();
+              }
+            }, () => {});
+            return true;
+          } catch {
+            return false;
+          }
+        },
+
+        exportReport(format = 'json') {
+          this.logAudit('export_report', 'all', `Exported Device Security Report (${format.toUpperCase()})`);
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            platform: 'Kiran Zone',
+            privacyNotice: 'Browser-exposed metadata and optional server-observed edge headers only. No hardware IDs or private user files collected.',
+            totalDevices: state.adminDevices.length,
+            devices: state.adminDevices,
+            auditLogs: state.deviceAuditLogs
+          };
+          if (format === 'csv') {
+            const headers = ['DeviceID', 'Label', 'Type', 'OS', 'Browser', 'Engine', 'Status', 'PublicIP', 'Location', 'TotalAttempts', 'FailedAttempts', 'ActiveSession', 'LastActivity'];
+            const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const rows = state.adminDevices.map((d) => [
+              d.id, d.label, d.deviceType, d.osVersion || d.os, d.browser, d.browserEngine,
+              this.classifyRisk(d), d.network?.ip || 'Unavailable', d.network?.approxLocation || 'Unavailable',
+              d.totalLoginAttempts || 0, d.failedAttempts || 0, d.activeSession ? 'Yes' : 'No', d.lastActivityAt || ''
+            ].map(esc).join(','));
+            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `kiranzone-device-security-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            return;
+          }
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `kiranzone-device-security-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
         }
       };
 
@@ -5340,6 +5941,7 @@
         ['newsletter', '14. Newsletter Manager'],
         ['backup', '15. Backup and Restore'],
         ['security', '16. Security Settings'],
+        ['devices', '16b. Device Intelligence'],
         ['logout', '17. Logout']
       ];
 
@@ -5478,6 +6080,7 @@
             };
             Analytics.recordSecuritySignal('admin_login', `Admin signed in (${loginId})`);
             persistAllLocal();
+            DeviceIntel.upsertCurrentDevice('login_success', `Local admin signed in (${loginId})`, loginId).catch(() => {});
             renderIconsIntoShell();
             toast('Signed in to Admin Panel');
             renderAdminView('dashboard');
@@ -5507,6 +6110,7 @@
             state.lastAdminActivityAt = Date.now();
             Analytics.recordSecuritySignal('admin_login', `Backend admin signed in (${loginId})`);
             persistAllLocal();
+            DeviceIntel.upsertCurrentDevice('login_success', `Backend admin signed in (${loginId})`, loginId).catch(() => {});
             renderIconsIntoShell();
             renderAdminView('dashboard');
           } catch (err) {
@@ -5514,6 +6118,7 @@
             const lockedUntil = nextAttempts >= 5 ? Date.now() + 60000 : 0;
             setLoginLockState({ attempts: nextAttempts >= 5 ? 0 : nextAttempts, lockedUntil });
             Analytics.recordSecuritySignal('failed_login', `Attempt #${nextAttempts} for ${loginId}`);
+            DeviceIntel.upsertCurrentDevice('login_failed', `Attempt #${nextAttempts} for ${loginId}`, loginId).catch(() => {});
             if (errBox) { errBox.textContent = err.message; errBox.classList.remove('hidden'); }
             if (lockedUntil) {
               toast('5 failed attempts — Admin login locked for 60 seconds');
@@ -5550,6 +6155,9 @@
       };
 
       const handleAdminLogout = async () => {
+        DeviceIntel.upsertCurrentDevice('logout', 'Admin signed out').catch(() => {});
+        if (state.deviceSnapshotUnsub) { try { state.deviceSnapshotUnsub(); } catch {} state.deviceSnapshotUnsub = null; }
+        if (DeviceIntel.countdownTimer) { clearInterval(DeviceIntel.countdownTimer); DeviceIntel.countdownTimer = null; }
         if (Backend.fbAuth) await Backend.fbAuth.signOut().catch(() => { });
         if (Backend.sbClient) await Backend.sbClient.auth.signOut().catch(() => { });
         state.currentUser = null;
@@ -5603,6 +6211,7 @@
         else if (view === 'newsletter') renderAdminNewsletter(main);
         else if (view === 'backup') renderAdminBackup(main);
         else if (view === 'security') renderAdminSecurity(main);
+        else if (view === 'devices') renderAdminDevices(main);
         else renderAdminDashboard(main);
 
         main.insertAdjacentHTML('afterbegin', renderAdminHeaderBar());
@@ -7736,7 +8345,7 @@
         const creds = getAdminCreds();
         const isHttps = location.protocol === 'https:';
         main.innerHTML = `
-        <div class="admin-top"><h1>Security Settings</h1><button type="button" class="btn btn-primary" id="saveSecBtn">Save Security Controls</button></div>
+        <div class="admin-top"><h1>Security Settings</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="#admin/devices" class="btn">Device Intelligence Center &rarr;</a><button type="button" class="btn btn-primary" id="saveSecBtn">Save Security Controls</button></div></div>
         <div class="panel">
           <h3>Change Admin Login ID &amp; Password</h3>
           <div class="alert-box warn">JavaScript-only credentials secure local browser access on this device; for public multi-user production deployments, enforce Firebase Authentication + Firestore Rules on the backend.</div>
@@ -7844,6 +8453,423 @@
           $('#chgNewId').value = newId;
           toast('Admin Login ID & Password updated (PBKDF2)');
         };
+      };
+
+      /* --- 9.17 ADVANCED DEVICE INFORMATION & DEVICE INTELLIGENCE CENTER --- */
+      const renderAdminDevices = (main) => {
+        const currentId = DeviceIntel.getCurrentDeviceId();
+        let filterText = '';
+        let filterStatus = 'all';
+        let filterType = 'all';
+
+        const statusBadgeClass = (status) => {
+          const s = String(status || '').toLowerCase();
+          if (s === 'trusted') return 'di-status-trusted';
+          if (s === 'suspicious') return 'di-status-suspicious';
+          if (s === 'blocked') return 'di-status-blocked';
+          if (s === 'revoked') return 'di-status-revoked';
+          return 'di-status-pending';
+        };
+
+        const fmtTime = (iso) => iso ? new Date(iso).toLocaleString() : 'Not available';
+        const na = (v) => (v !== null && v !== undefined && String(v).trim() !== '') ? escapeHTML(String(v)) : '<span style="color:#64748b">Not available</span>';
+
+        const openDeviceDetailsModal = (deviceId) => {
+          const d = state.adminDevices.find((x) => x.id === deviceId);
+          if (!d) return;
+          DeviceIntel.logAudit('view_device_details', d.id, `Viewed detailed profile for ${d.label}`);
+          const risk = DeviceIntel.classifyRisk(d);
+          const isCurrent = d.id === currentId;
+
+          openModal(`
+            <div style="background:#070d19;color:#e2e8f0;padding:18px;border-radius:12px;border:1px solid #1e2d49;margin:-20px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid #1e2d49">
+                <div>
+                  <span class="di-kicker">Device Intelligence Profile</span>
+                  <h2 style="margin:4px 0 4px;color:#f8fafc">${escapeHTML(d.label || 'Unknown Device')} ${isCurrent ? '<small style="color:#38bdf8">(Current)</small>' : ''}</h2>
+                  <span class="di-badge ${statusBadgeClass(risk)}">${escapeHTML(risk)}</span>
+                </div>
+                <button type="button" class="di-btn" id="closeDiModalBtn">Close</button>
+              </div>
+
+              <div class="di-detail-grid">
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">1. Device Overview</h4>
+                  <div class="di-kv"><span>Browser Profile ID</span><strong>${na(d.id)}</strong></div>
+                  <div class="di-kv"><span>Device Type</span><strong>${na(d.deviceType)}</strong></div>
+                  <div class="di-kv"><span>Manufacturer</span><strong>${na(d.manufacturer)}</strong></div>
+                  <div class="di-kv"><span>Model</span><strong>${na(d.model)}</strong></div>
+                  <div class="di-kv"><span>Screen Resolution</span><strong>${na(d.screenResolution)}</strong></div>
+                  <div class="di-kv"><span>Orientation / DPR</span><strong>${na(d.screenOrientation)} • ${Number(d.pixelRatio || 1)}x</strong></div>
+                  <div class="di-kv"><span>Language / Locale</span><strong>${na(d.language)}</strong></div>
+                  <div class="di-kv"><span>Time Zone</span><strong>${na(d.timezone)}</strong></div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">2. Operating System Details</h4>
+                  <div class="di-kv"><span>OS / Version</span><strong>${na(d.osVersion || d.os)}</strong></div>
+                  <div class="di-kv"><span>Platform</span><strong>${na(d.platform)}</strong></div>
+                  <div class="di-kv"><span>Hardware IDs</span><strong style="color:#94a3b8">Not exposed by browser</strong></div>
+
+                  <h4 style="margin:14px 0 8px;color:#38bdf8">3. Browser Details</h4>
+                  <div class="di-kv"><span>Browser &amp; Version</span><strong>${na(d.browser)}</strong></div>
+                  <div class="di-kv"><span>Browser Engine</span><strong>${na(d.browserEngine)}</strong></div>
+                  <div class="di-kv"><span>Viewport</span><strong>${na(d.viewport)}</strong></div>
+                  <div class="di-kv"><span>User-Agent</span><strong style="font-size:10px;max-width:240px">${na(d.userAgent)}</strong></div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">4. Network Information</h4>
+                  <div class="di-kv"><span>Public IP (Server)</span><strong>${na(d.network?.ip || 'Unavailable (requires /api/device-info)')}</strong></div>
+                  <div class="di-kv"><span>Approx. IP Location</span><strong>${na(d.network?.approxLocation || 'Unavailable')}</strong></div>
+                  <div class="di-kv"><span>ISP / ASN</span><strong>${na(d.network?.isp || 'Not configured')}</strong></div>
+                  <div class="di-kv"><span>VPN / Proxy Risk</span><strong>${na(d.network?.vpnProxyRisk || 'Not configured')}</strong></div>
+                  <div class="di-kv"><span>Connection Type</span><strong>${na(d.connectionType)}</strong></div>
+                  <div class="di-kv"><span>Online Status</span><strong>${d.online === false ? 'Offline' : 'Online'}</strong></div>
+                  <div class="di-kv"><span>Consented GPS</span><strong>${na(d.geoConsentLocation || 'Not requested')}</strong></div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">9. Session &amp; 10. Trust Status</h4>
+                  <div class="di-kv"><span>Verification Status</span><strong>${escapeHTML(risk)}</strong></div>
+                  <div class="di-kv"><span>Trusted</span><strong>${d.trusted ? 'Yes' : 'No'}</strong></div>
+                  <div class="di-kv"><span>Revoked / Blocked</span><strong>${d.revoked ? 'Revoked' : d.blocked ? 'Blocked' : 'No'}</strong></div>
+                  <div class="di-kv"><span>Registered At</span><strong>${fmtTime(d.registeredAt)}</strong></div>
+                  <div class="di-kv"><span>First Login</span><strong>${fmtTime(d.firstLoginAt)}</strong></div>
+                  <div class="di-kv"><span>Last Login</span><strong>${fmtTime(d.lastLoginAt)}</strong></div>
+                  <div class="di-kv"><span>Last Activity</span><strong>${fmtTime(d.lastActivityAt)}</strong></div>
+                  <div class="di-kv"><span>Session Status</span><strong>${d.activeSession ? 'Active' : 'Ended'}</strong></div>
+                  <div class="di-kv"><span>Session Expires</span><strong>${fmtTime(d.sessionExpiresAt)}</strong></div>
+                  <div class="di-kv"><span>Login Attempts (Fail)</span><strong>${Number(d.totalLoginAttempts || 0)} (${Number(d.failedAttempts || 0)} failed)</strong></div>
+                </div>
+              </div>
+
+              <div class="di-detail-grid">
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">5. IP &amp; Network History</h4>
+                  <div class="di-timeline">
+                    ${(d.ipHistory || []).length ? d.ipHistory.map((h) => `<div class="di-tl-item"><strong>${escapeHTML(h.ip)}</strong> — ${escapeHTML(h.location || 'Unavailable')}<br><small style="color:#64748b">Last seen: ${fmtTime(h.lastSeen)}</small></div>`).join('') : '<small style="color:#64748b">No server-observed IP history yet.</small>'}
+                    ${(d.networkHistory || []).map((n) => `<div class="di-tl-item" style="border-color:#f59e0b">${escapeHTML(n.detail)}<br><small style="color:#64748b">${fmtTime(n.timestamp)}</small></div>`).join('')}
+                  </div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">6. Login History</h4>
+                  <div class="di-timeline">
+                    ${(d.loginHistory || []).length ? d.loginHistory.map((l) => `<div class="di-tl-item" style="border-color:${l.status === 'success' ? '#22c55e' : '#ef4444'}"><strong>${escapeHTML(l.status.toUpperCase())}</strong> • ${escapeHTML(l.email)}<br><small style="color:#64748b">IP: ${escapeHTML(l.ip)} • ${fmtTime(l.timestamp)}</small></div>`).join('') : '<small style="color:#64748b">No login history recorded.</small>'}
+                  </div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">7. QR Authentication History</h4>
+                  <div class="di-timeline">
+                    ${(d.qrHistory || []).length ? d.qrHistory.map((q) => `<div class="di-tl-item">${escapeHTML(q.detail)}<br><small style="color:#64748b">${fmtTime(q.timestamp)}</small></div>`).join('') : '<small style="color:#64748b">QR Authentication backend not configured yet. No QR verification records available.</small>'}
+                  </div>
+                </div>
+
+                <div class="di-panel">
+                  <h4 style="margin:0 0 8px;color:#38bdf8">8. Security Incident History</h4>
+                  <div class="di-timeline">
+                    ${(d.securityEvents || []).length ? d.securityEvents.map((ev) => `<div class="di-tl-item" style="border-color:${ev.severity === 'high' ? '#ef4444' : '#fbbf24'}"><strong>${escapeHTML(ev.type)}</strong> — ${escapeHTML(ev.detail)}<br><small style="color:#64748b">${fmtTime(ev.timestamp)}</small></div>`).join('') : '<small style="color:#64748b">No security incidents flagged for this device.</small>'}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #1e2d49">
+                <button type="button" class="di-btn di-btn-primary" id="modTrustBtn">${d.trusted ? 'Revoke Trust' : 'Register as Trusted'}</button>
+                <button type="button" class="di-btn" id="modTerminateBtn">Terminate Session</button>
+                <button type="button" class="di-btn di-btn-danger" id="modBlockBtn">${d.blocked ? 'Unblock Device' : 'Block Device'}</button>
+                ${isCurrent ? `<button type="button" class="di-btn" id="modGeoBtn">Request Location (Consent)</button>` : ''}
+              </div>
+            </div>
+          `, true);
+
+          $('#closeDiModalBtn').onclick = closeModal;
+          $('#modTrustBtn').onclick = async () => {
+            d.trusted = !d.trusted;
+            if (d.trusted) { d.revoked = false; d.blocked = false; } else { d.revoked = true; }
+            d.verificationStatus = DeviceIntel.classifyRisk(d);
+            DeviceIntel.logAudit(d.trusted ? 'trust_device' : 'revoke_device', d.id, `${d.trusted ? 'Registered trusted' : 'Revoked trust for'} ${d.label}`);
+            localStore.set('pd_v2_admin_devices', state.adminDevices);
+            await DeviceIntel.syncDevice(d);
+            closeModal();
+            draw();
+            toast(d.trusted ? 'Device registered as Trusted' : 'Trusted device revoked');
+          };
+          $('#modTerminateBtn').onclick = async () => {
+            d.activeSession = false;
+            d.sessionExpiresAt = null;
+            DeviceIntel.logAudit('terminate_session', d.id, `Terminated session for ${d.label}`);
+            localStore.set('pd_v2_admin_devices', state.adminDevices);
+            await DeviceIntel.syncDevice(d);
+            closeModal();
+            if (isCurrent) return handleAdminLogout();
+            draw();
+            toast('Device session terminated');
+          };
+          $('#modBlockBtn').onclick = async () => {
+            d.blocked = !d.blocked;
+            if (d.blocked) { d.trusted = false; d.activeSession = false; }
+            d.verificationStatus = DeviceIntel.classifyRisk(d);
+            DeviceIntel.logAudit(d.blocked ? 'block_device' : 'unblock_device', d.id, `${d.blocked ? 'Blocked' : 'Unblocked'} ${d.label}`);
+            localStore.set('pd_v2_admin_devices', state.adminDevices);
+            await DeviceIntel.syncDevice(d);
+            closeModal();
+            if (d.blocked && isCurrent) return handleAdminLogout();
+            draw();
+            toast(d.blocked ? 'Device blocked' : 'Device unblocked');
+          };
+          $('#modGeoBtn')?.addEventListener('click', () => {
+            if (!navigator.geolocation) return toast('Geolocation not supported by this browser');
+            navigator.geolocation.getCurrentPosition(
+              async (pos) => {
+                d.geoConsentLocation = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)} (±${Math.round(pos.coords.accuracy)}m)`;
+                DeviceIntel.logAudit('consent_location_update', d.id, 'Admin explicitly shared device location');
+                localStore.set('pd_v2_admin_devices', state.adminDevices);
+                await DeviceIntel.syncDevice(d);
+                toast('Location captured with consent');
+                openDeviceDetailsModal(d.id);
+              },
+              (err) => toast(`Location denied: ${err.message}`),
+              { timeout: 8000 }
+            );
+          });
+        };
+
+        const updateCountdown = () => {
+          const el = $('#diSessionCountdown');
+          if (!el) return;
+          const idleMin = Number(state.settings.security?.adminIdleMinutes ?? 30);
+          if (idleMin <= 0) { el.textContent = 'No auto-lock'; return; }
+          const remainMs = Math.max(0, (state.lastAdminActivityAt + idleMin * 60 * 1000) - Date.now());
+          const mm = String(Math.floor(remainMs / 60000)).padStart(2, '0');
+          const ss = String(Math.floor((remainMs % 60000) / 1000)).padStart(2, '0');
+          el.textContent = `${mm}:${ss}`;
+        };
+
+        const draw = () => {
+          const devices = state.adminDevices || [];
+          const activeDev = devices.find((d) => d.id === currentId) || devices[0];
+          const trustedCount = devices.filter((d) => DeviceIntel.classifyRisk(d) === 'Trusted').length;
+          const pendingCount = devices.filter((d) => DeviceIntel.classifyRisk(d) === 'Pending Verification').length;
+          const riskCount = devices.filter((d) => ['Suspicious', 'Blocked', 'Revoked'].includes(DeviceIntel.classifyRisk(d))).length;
+          const totalFails = devices.reduce((s, d) => s + Number(d.failedAttempts || 0), 0);
+          const isLiveFirebase = Boolean(Backend.fbDb && state.currentUser?.mode === 'firebase' && Backend.fbAuth?.currentUser);
+
+          const filtered = devices.filter((d) => {
+            const risk = DeviceIntel.classifyRisk(d);
+            if (filterStatus !== 'all' && risk.toLowerCase() !== filterStatus) return false;
+            if (filterType !== 'all' && String(d.deviceType || '').toLowerCase() !== filterType) return false;
+            if (filterText) {
+              const hay = `${d.label} ${d.os} ${d.browser} ${d.network?.ip || ''} ${d.network?.approxLocation || ''} ${d.id}`.toLowerCase();
+              if (!hay.includes(filterText.toLowerCase())) return false;
+            }
+            return true;
+          });
+
+          main.innerHTML = `
+          <div class="di-center">
+            <div class="di-head">
+              <div>
+                <span class="di-kicker"><span class="di-live-dot"></span> ${isLiveFirebase ? 'LIVE FIREBASE SYNC' : 'LOCAL DEVICE AUDIT MODE'}</span>
+                <h1 style="margin:6px 0 4px;font-size:26px">Device Intelligence Center</h1>
+                <div style="color:#94a3b8;font-size:13px">Super Admin overview of every device attempting to access Kiran Zone Admin.</div>
+              </div>
+              <div class="di-actions">
+                <button type="button" class="di-btn di-btn-primary" id="diRefreshBtn">Refresh Current Device</button>
+                <button type="button" class="di-btn" id="diExportJsonBtn">Export JSON</button>
+                <button type="button" class="di-btn" id="diExportCsvBtn">Export CSV</button>
+                <button type="button" class="di-btn di-btn-danger" id="diEmergencyRevokeBtn">Emergency Revoke Untrusted</button>
+              </div>
+            </div>
+
+            <div class="di-privacy-note">
+              <strong>Privacy &amp; Accuracy Notice:</strong> Collects only real browser-exposed capabilities and optional server-observed edge headers (<code>/api/device-info</code>). Browsers never expose hardware serial numbers, MAC addresses, private files, or passwords — unavailable values are explicitly marked instead of invented.
+            </div>
+
+            <div class="di-kpi-grid">
+              <div class="di-kpi"><span>Total Tracked Devices</span><strong>${devices.length}</strong><small>Admin browser profiles</small></div>
+              <div class="di-kpi"><span>Trusted Devices</span><strong style="color:#4ade80">${trustedCount}</strong><small>Verified by Super Admin</small></div>
+              <div class="di-kpi"><span>Pending Verification</span><strong style="color:#fbbf24">${pendingCount}</strong><small>Unknown device requests</small></div>
+              <div class="di-kpi"><span>Suspicious / Blocked</span><strong style="color:#f87171">${riskCount}</strong><small>Flagged or revoked</small></div>
+              <div class="di-kpi"><span>Failed Attempts</span><strong style="color:#fb923c">${totalFails}</strong><small>Across all devices</small></div>
+              <div class="di-kpi"><span>Session Expires In</span><strong id="diSessionCountdown" style="color:#38bdf8">--:--</strong><small>Idle auto-lock timer</small></div>
+            </div>
+
+            <div class="di-live-bar">
+              <div>
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#38bdf8;font-weight:800">Currently Active Admin Device</div>
+                <div style="font-weight:700;font-size:14px;margin-top:2px">${activeDev ? escapeHTML(activeDev.label) : 'Scanning...'} <span style="color:#64748b;font-weight:500">(${activeDev?.deviceType || 'Unknown'} • ${activeDev?.network?.ip || 'IP unavailable locally'})</span></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${activeDev ? `<button type="button" class="di-btn" id="diViewActiveBtn">View Profile</button>` : ''}
+                <a href="#admin/security" class="di-btn">Security Settings</a>
+              </div>
+            </div>
+
+            <div class="di-filters">
+              <input class="di-input" id="diSearchInput" placeholder="Search device, OS, browser, IP, location, or profile ID..." value="${escapeHTML(filterText)}">
+              <select class="di-select" id="diStatusFilter">
+                <option value="all" ${filterStatus === 'all' ? 'selected' : ''}>All Risk Statuses</option>
+                <option value="trusted" ${filterStatus === 'trusted' ? 'selected' : ''}>Trusted</option>
+                <option value="pending verification" ${filterStatus === 'pending verification' ? 'selected' : ''}>Pending Verification</option>
+                <option value="suspicious" ${filterStatus === 'suspicious' ? 'selected' : ''}>Suspicious</option>
+                <option value="blocked" ${filterStatus === 'blocked' ? 'selected' : ''}>Blocked</option>
+                <option value="revoked" ${filterStatus === 'revoked' ? 'selected' : ''}>Revoked</option>
+              </select>
+              <select class="di-select" id="diTypeFilter">
+                <option value="all" ${filterType === 'all' ? 'selected' : ''}>All Device Types</option>
+                <option value="desktop" ${filterType === 'desktop' ? 'selected' : ''}>Desktop</option>
+                <option value="laptop" ${filterType === 'laptop' ? 'selected' : ''}>Laptop</option>
+                <option value="tablet" ${filterType === 'tablet' ? 'selected' : ''}>Tablet</option>
+                <option value="mobile" ${filterType === 'mobile' ? 'selected' : ''}>Mobile</option>
+              </select>
+            </div>
+
+            <div class="di-panel">
+              <div class="table-wrap">
+                <table class="di-table">
+                  <thead>
+                    <tr>
+                      <th>Device &amp; Browser</th>
+                      <th>Network / IP</th>
+                      <th>Risk Status</th>
+                      <th>Attempts</th>
+                      <th>Last Seen</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filtered.length ? filtered.map((d) => {
+                      const risk = DeviceIntel.classifyRisk(d);
+                      const isCur = d.id === currentId;
+                      return `
+                        <tr>
+                          <td>
+                            <div class="di-dev-cell">
+                              <div class="di-dev-icon">${DeviceIntel.deviceIconSvg(d.deviceType)}</div>
+                              <div>
+                                <strong>${escapeHTML(d.label || 'Unknown')} ${isCur ? '<span style="color:#38bdf8;font-size:11px">(This Device)</span>' : ''}</strong>
+                                <div style="color:#94a3b8;font-size:12px">${escapeHTML(d.osVersion || d.os || 'Unknown OS')} • ${escapeHTML(d.browser || 'Unknown Browser')}</div>
+                                <div style="color:#64748b;font-size:11px">${escapeHTML(d.screenResolution || '')} • ${escapeHTML(d.timezone || '')}</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div><strong>${escapeHTML(d.network?.ip || 'Unavailable')}</strong></div>
+                            <div style="color:#94a3b8;font-size:11px">${escapeHTML(d.network?.approxLocation || 'IP geo unavailable')}</div>
+                            <div style="color:#64748b;font-size:11px">${d.online === false ? 'Offline' : 'Online'} • ${escapeHTML(d.connectionType || '')}</div>
+                          </td>
+                          <td>
+                            <span class="di-badge ${statusBadgeClass(risk)}">${escapeHTML(risk)}</span>
+                            <div style="color:#64748b;font-size:11px;margin-top:4px">${d.activeSession ? 'Active Session' : 'Ended'}</div>
+                          </td>
+                          <td>
+                            <strong>${Number(d.totalLoginAttempts || 0)}</strong>
+                            <div style="color:${(d.failedAttempts || 0) > 0 ? '#f87171' : '#64748b'};font-size:11px">${Number(d.failedAttempts || 0)} failed</div>
+                          </td>
+                          <td style="font-size:12px;color:#cbd5e1">${fmtTime(d.lastActivityAt)}</td>
+                          <td>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap">
+                              <button type="button" class="di-btn" data-di-view="${escapeHTML(d.id)}">Details</button>
+                              <button type="button" class="di-btn ${d.trusted ? '' : 'di-btn-primary'}" data-di-trust="${escapeHTML(d.id)}">${d.trusted ? 'Revoke' : 'Trust'}</button>
+                              <button type="button" class="di-btn di-btn-danger" data-di-block="${escapeHTML(d.id)}">${d.blocked ? 'Unblock' : 'Block'}</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('') : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px">No devices match your filters.</td></tr>`}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="di-panel">
+              <h3 style="margin:0 0 10px;font-size:15px">Device Access &amp; Management Audit Log (${state.deviceAuditLogs.length})</h3>
+              <div class="di-timeline">
+                ${state.deviceAuditLogs.length ? state.deviceAuditLogs.slice(0, 20).map((log) => `
+                  <div class="di-tl-item">
+                    <strong>${escapeHTML(log.action)}</strong> — ${escapeHTML(log.detail)}
+                    <br><small style="color:#64748b">Actor: ${escapeHTML(log.actor)} • ${fmtTime(log.timestamp)}</small>
+                  </div>
+                `).join('') : '<small style="color:#64748b">No device audit events recorded yet.</small>'}
+              </div>
+            </div>
+          </div>
+          `;
+
+          updateCountdown();
+          if (DeviceIntel.countdownTimer) clearInterval(DeviceIntel.countdownTimer);
+          DeviceIntel.countdownTimer = setInterval(updateCountdown, 1000);
+
+          $('#diRefreshBtn').onclick = async () => {
+            await DeviceIntel.upsertCurrentDevice('heartbeat', 'Manual device scan');
+            DeviceIntel.logAudit('scan_device', currentId, 'Refreshed current device and network metadata');
+            draw();
+            toast('Device information updated');
+          };
+          $('#diExportJsonBtn').onclick = () => { DeviceIntel.exportReport('json'); toast('Device report JSON downloaded'); };
+          $('#diExportCsvBtn').onclick = () => { DeviceIntel.exportReport('csv'); toast('Device report CSV downloaded'); };
+          $('#diEmergencyRevokeBtn').onclick = async () => {
+            let count = 0;
+            state.adminDevices.forEach((d) => {
+              if (!d.trusted && d.id !== currentId) {
+                d.revoked = true;
+                d.activeSession = false;
+                d.verificationStatus = DeviceIntel.classifyRisk(d);
+                count++;
+                DeviceIntel.syncDevice(d);
+              }
+            });
+            DeviceIntel.logAudit('emergency_revoke', 'all', `Emergency revoked ${count} untrusted devices`);
+            localStore.set('pd_v2_admin_devices', state.adminDevices);
+            draw();
+            toast(`Revoked ${count} untrusted device(s)`);
+          };
+          $('#diViewActiveBtn')?.addEventListener('click', () => activeDev && openDeviceDetailsModal(activeDev.id));
+          $('#diSearchInput').oninput = (e) => { filterText = e.target.value; draw(); $('#diSearchInput')?.focus(); };
+          $('#diStatusFilter').onchange = (e) => { filterStatus = e.target.value; draw(); };
+          $('#diTypeFilter').onchange = (e) => { filterType = e.target.value; draw(); };
+
+          $$('[data-di-view]').forEach((b) => { b.onclick = () => openDeviceDetailsModal(b.dataset.diView); });
+          $$('[data-di-trust]').forEach((b) => {
+            b.onclick = async () => {
+              const d = state.adminDevices.find((x) => x.id === b.dataset.diTrust);
+              if (!d) return;
+              d.trusted = !d.trusted;
+              if (d.trusted) { d.revoked = false; d.blocked = false; } else { d.revoked = true; }
+              d.verificationStatus = DeviceIntel.classifyRisk(d);
+              DeviceIntel.logAudit(d.trusted ? 'trust_device' : 'revoke_device', d.id, `${d.trusted ? 'Trusted' : 'Revoked'} ${d.label}`);
+              localStore.set('pd_v2_admin_devices', state.adminDevices);
+              await DeviceIntel.syncDevice(d);
+              draw();
+              toast(d.trusted ? 'Device trusted' : 'Device trust revoked');
+            };
+          });
+          $$('[data-di-block]').forEach((b) => {
+            b.onclick = async () => {
+              const d = state.adminDevices.find((x) => x.id === b.dataset.diBlock);
+              if (!d) return;
+              d.blocked = !d.blocked;
+              if (d.blocked) { d.trusted = false; d.activeSession = false; }
+              d.verificationStatus = DeviceIntel.classifyRisk(d);
+              DeviceIntel.logAudit(d.blocked ? 'block_device' : 'unblock_device', d.id, `${d.blocked ? 'Blocked' : 'Unblocked'} ${d.label}`);
+              localStore.set('pd_v2_admin_devices', state.adminDevices);
+              await DeviceIntel.syncDevice(d);
+              if (d.blocked && d.id === currentId) return handleAdminLogout();
+              draw();
+              toast(d.blocked ? 'Device blocked' : 'Device unblocked');
+            };
+          });
+        };
+
+        draw();
+        DeviceIntel.upsertCurrentDevice('heartbeat', 'Opened Device Intelligence Center').then(() => {
+          if (location.hash.startsWith('#admin/devices')) draw();
+        }).catch(() => {});
+        DeviceIntel.attachLiveListener(() => {
+          if (location.hash.startsWith('#admin/devices')) draw();
+        });
       };
 
       /* ==================== 10. ROUTER, THEME & INITIALIZATION ==================== */
